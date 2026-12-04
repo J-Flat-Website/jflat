@@ -749,8 +749,8 @@
       }
       requestAnimationFrame(step);
     }
-    function initAxp(){
-    document.querySelectorAll('.axp').forEach(function(wrap){
+    function initAxp(root){
+    (root || document).querySelectorAll('.axp').forEach(function(wrap){
       var audio = wrap.querySelector('.axp-audio');
       var playBtn = wrap.querySelector('.axp-play');
       var seek = wrap.querySelector('.axp-seek');
@@ -820,11 +820,7 @@
       });
     });
     }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initAxp);
-    } else {
-      initAxp();
-    }
+    window.initAxp = initAxp;
   })();
 </script>
 
@@ -962,140 +958,37 @@
   <div class="inner">
     <div class="label">Mixes</div>
     <h2 style="margin-bottom:8px;">Listen</h2>
-    <div class="mix-grid">
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>W.O.L.F. (Win Or Learn From It)</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-wolf.wav" type="audio/wav"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>Fire And Ice</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-fire-and-ice.wav" type="audio/wav"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>In A Nutshell</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-in-a-nutshell.wav" type="audio/wav"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>Void Where Inhibited</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-void-where-inhibited.wav" type="audio/wav"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>Super Shady</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-super-shady.wav" type="audio/wav"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>Fadeaway Shots</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-fadeaway-shots.wav" type="audio/wav"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>All Gas</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-all-gas.wav" type="audio/wav"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>Stay Away</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-stay-with-me.m4a" type="audio/mp4"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>Dreamscape</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-dreamscape.wav" type="audio/wav"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>Wonderful</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-wonderful.wav" type="audio/wav"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>Beauty Is a Burden</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/mix-beauty-is-a-burden.mp3" type="audio/mpeg"></audio>
-          </div>
-        </div>
-      </div>
-      <div class="mix-card">
-        <div class="mix-info">
-          <b>All That Playin</b>
-          <div class="axp">
-            <button class="axp-play" type="button" aria-label="Play"></button>
-            <input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-            <span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>
-            <audio class="axp-audio" preload="metadata"><source src="assets/All_That_Playing_Finished__1.m4a" type="audio/mp4"></audio>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="mix-grid" id="mix-grid"></div>
+    <!-- Songs are listed in songs.json (in the main folder of the repo). Edit that file to add or remove songs. -->
+    <script>
+    (function(){
+      var TYPES = { mp3:"audio/mpeg", wav:"audio/wav", m4a:"audio/mp4", aac:"audio/aac", ogg:"audio/ogg", flac:"audio/flac" };
+      var grid = document.getElementById("mix-grid");
+      fetch("/songs.json", { cache: "no-cache" })
+        .then(function(r){ return r.json(); })
+        .then(function(songs){
+          songs.forEach(function(song){
+            var ext = (song.file.split(".").pop() || "").toLowerCase();
+            var card = document.createElement("div");
+            card.className = "mix-card";
+            card.innerHTML =
+              '<div class="mix-info"><b></b><div class="axp">' +
+              '<button class="axp-play" type="button" aria-label="Play"></button>' +
+              '<input type="range" class="axp-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">' +
+              '<span class="axp-time"><span class="axp-cur">0:00</span> / <span class="axp-dur">0:00</span></span>' +
+              '<audio class="axp-audio" preload="metadata"><source></audio>' +
+              '</div></div>';
+            card.querySelector("b").textContent = song.title;
+            var src = card.querySelector("source");
+            src.src = "assets/" + song.file;
+            if (TYPES[ext]) src.type = TYPES[ext];
+            grid.appendChild(card);
+          });
+          if (window.initAxp) window.initAxp(grid);
+        })
+        .catch(function(err){ console.error("Could not load songs.json:", err); });
+    })();
+    </script>
 
   </div>
 </section>
